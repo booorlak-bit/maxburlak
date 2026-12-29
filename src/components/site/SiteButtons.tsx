@@ -139,12 +139,14 @@ export function SiteBookCallButton({
   href,
   children,
   className = "",
-}: ButtonBaseProps & { href: string }) {
+  onClick,
+}: ButtonBaseProps & { href: string; onClick?: () => void }) {
   return (
     <a
       href={href}
       target="_blank"
       rel="noopener noreferrer"
+      onClick={onClick}
       className={`relative flex h-[44px] min-h-[44px] shrink-0 cursor-pointer items-center justify-center gap-[8px] rounded-[1000px] px-[12px] py-[4px] no-underline transition-all duration-200 hover:scale-105 hover:shadow-lg ${className}`}
       data-name="Button"
     >
@@ -219,9 +221,17 @@ export function SiteGhostAnchor({
   className = "",
   size = "md",
   icon,
-}: ButtonBaseProps & GhostExtras & { href: string }) {
+  onClick,
+  newTab = false,
+}: ButtonBaseProps & GhostExtras & { href: string; onClick?: () => void; newTab?: boolean }) {
   return (
-    <a href={href} className={ghostShellClass(isDark, size, className)} data-name="Button">
+    <a
+      href={href}
+      onClick={onClick}
+      {...(newTab ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      className={ghostShellClass(isDark, size, className)}
+      data-name="Button"
+    >
       <GhostShell isDark={isDark} size={size} icon={icon}>
         {children}
       </GhostShell>
