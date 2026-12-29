@@ -15,7 +15,7 @@ function WorkCard({ work, to, theme }: { work: HomeWork; to: string; theme: Site
   const muted = `${theme.muted} ${theme.transition}`;
   return (
     <Link to={to} className="group/card block w-full rounded-2xl no-underline">
-      <div className={`relative overflow-hidden rounded-2xl ${work.wide ? "aspect-[4/3] sm:aspect-[16/9]" : "aspect-[4/3]"}`}>
+      <div className={`relative overflow-hidden rounded-2xl ${theme.panel} ${work.wide ? "aspect-[4/3] sm:aspect-[16/9]" : "aspect-[4/3]"}`}>
         <PortfolioImage alt="" src={work.backdrop} className="absolute inset-0 size-full object-cover" />
         <PortfolioImage
           alt={work.alt}
